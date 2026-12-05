@@ -44,3 +44,9 @@ Trimmed edges get a short fade (0.3 s in / 2 s out) so cuts don't click.
 | File on site | Original export name | Shown in player as | Trim |
 |---|---|---|---|
 | laid.mp3 | (not recorded) | Laid (James) | (not recorded) |
+
+## Song list only (not in the player)
+
+| File on site | Original export name | Shown on site as | Trim |
+|---|---|---|---|
+| beautiful_boy.mp3 | (not recorded) | Beautiful Boy (Originals list, play button only; not in `TRACKS`) | (not recorded) |

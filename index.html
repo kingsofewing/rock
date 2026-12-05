@@ -2170,6 +2170,15 @@ const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="12" height="12" fill="curren
 const ICON_VIDEO = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"/></svg>';
 const songAudioBtns = [];
 
+// Song-list-only audio: plays from the song list but is NOT in the player's TRACKS.
+// Keyed by lowercase song title.
+const SONG_ONLY_AUDIO = {
+  'beautiful boy': 'docs/audio/beautiful_boy.mp3',
+};
+const songOnlyAudio = new Audio();
+songOnlyAudio.preload = 'none';
+const songOnlyBtns = [];
+
 function songKey(str) { return str.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, ' ').trim(); }
 
 function trackIsLoaded(i) {
@@ -2185,6 +2194,25 @@ function updateSongChips() {
     b.el.setAttribute('aria-label', (on ? 'Pause ' : 'Listen to ') + b.label);
     b.el.title = on ? 'Pause' : 'Listen';
   });
+  songOnlyBtns.forEach(b => {
+    const on = songOnlyAudio.src.endsWith(b.src) && !songOnlyAudio.paused;
+    b.el.classList.toggle('active', on);
+    b.item.classList.toggle('is-playing', on);
+    b.el.innerHTML = on ? ICON_PAUSE : ICON_PLAY;
+    b.el.setAttribute('aria-label', (on ? 'Pause ' : 'Listen to ') + b.label);
+    b.el.title = on ? 'Pause' : 'Listen';
+  });
+}
+
+function playSongOnly(src) {
+  if (songOnlyAudio.src && songOnlyAudio.src.endsWith(src)) {
+    if (songOnlyAudio.paused) { audio.pause(); songOnlyAudio.play().catch(() => {}); }
+    else                      { songOnlyAudio.pause(); }
+    return;
+  }
+  audio.pause();
+  songOnlyAudio.src = src;
+  songOnlyAudio.play().catch(() => {});
 }
 
 function playSongAudio(i) {
@@ -2206,7 +2234,8 @@ function playSongAudio(i) {
     const key   = songKey(label);
     const ti    = TRACKS.findIndex(t => songKey(t.name) === key);
     const vid   = SONG_VIDEOS[key];
-    if (ti < 0 && !vid) return;
+    const soSrc = SONG_ONLY_AUDIO[key];
+    if (ti < 0 && !vid && !soSrc) return;
 
     const wrap = document.createElement('span');
     wrap.className = 'song-links';
@@ -2221,6 +2250,13 @@ function playSongAudio(i) {
       a.addEventListener('click', () => playSongAudio(ti));
       wrap.appendChild(a);
       songAudioBtns.push({ el: a, item, idx: ti, label });
+    } else if (soSrc) {
+      const a = document.createElement('button');
+      a.type = 'button';
+      a.className = 'song-link audio';
+      a.addEventListener('click', () => playSongOnly(soSrc));
+      wrap.appendChild(a);
+      songOnlyBtns.push({ el: a, item, src: soSrc, label });
     } else {
       wrap.appendChild(gap());
     }
@@ -2239,8 +2275,11 @@ function playSongAudio(i) {
     item.appendChild(wrap);
   });
   updateSongChips();
-  audio.addEventListener('play',  updateSongChips);
+  audio.addEventListener('play',  () => { songOnlyAudio.pause(); updateSongChips(); });
   audio.addEventListener('pause', updateSongChips);
+  songOnlyAudio.addEventListener('play',  updateSongChips);
+  songOnlyAudio.addEventListener('pause', updateSongChips);
+  songOnlyAudio.addEventListener('ended', updateSongChips);
 })();
 
 // ─────────────────────────────────────────────────────────────
