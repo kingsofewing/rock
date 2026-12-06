@@ -45,8 +45,8 @@ Trimmed edges get a short fade (0.3 s in / 2 s out) so cuts don't click.
 |---|---|---|---|
 | laid.mp3 | (not recorded) | Laid (James) | (not recorded) |
 
-## Song list only (not in the player)
+## Originals
 
-| File on site | Original export name | Shown on site as | Trim |
+| File on site | Original export name | Shown in player as | Trim |
 |---|---|---|---|
-| beautiful_boy.mp3 | (not recorded) | Beautiful Boy (Originals list, play button only; not in `TRACKS`) | first 8.5 s removed, 0.3 s fade in |
+| beautiful_boy.mp3 | (not recorded) | Beautiful Boy (Kings of Ewing; no album label) | first 8.5 s removed, 0.3 s fade in |

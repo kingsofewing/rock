@@ -1968,9 +1968,39 @@ const TRACKS = [
   { src: 'docs/audio/just_like_heaven.mp3', name: 'Just Like Heaven', artist: 'The Cure', album: '2024-07-21 Chicago Union' },
   { src: 'docs/audio/ohio.mp3', name: 'Ohio', artist: 'CSNY', album: '2024-07-21 Chicago Union' },
   { src: 'docs/audio/little_by_little.mp3', name: 'Little by Little', artist: 'Oasis', album: '2026-10-03 Lincolnwood PTA' },
+  { src: 'docs/audio/beautiful_boy.mp3', name: 'Beautiful Boy', artist: 'Kings of Ewing' },
 ];
 
-let currentPos = Math.floor(Math.random() * TRACKS.length); // random starting track each visit
+// Shuffle: every track plays once per pass in random order, then the deck is
+// reshuffled (never repeating the track that just finished). `currentPos` is
+// the TRACKS index now loaded; `order`/`orderPos` are the shuffled play order.
+let order = [];
+let orderPos = 0;
+let currentPos = 0;
+
+function shuffleIndices(list) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+// Start a fresh pass with `first` playing now and everything else shuffled after it
+function startOrder(first) {
+  const rest = shuffleIndices(TRACKS.map((_, i) => i).filter(i => i !== first));
+  order = [first, ...rest];
+  orderPos = 0;
+  currentPos = first;
+}
+function reshuffle() {
+  const o = shuffleIndices(TRACKS.map((_, i) => i));
+  if (o.length > 1 && o[0] === currentPos) o.push(o.shift());
+  order = o;
+  orderPos = 0;
+  currentPos = o[0];
+}
+startOrder(Math.floor(Math.random() * TRACKS.length)); // random starting track each visit
 
 function currentTrackIndex() { return currentPos; }
 
@@ -2033,12 +2063,18 @@ function playerPlayPause() {
 }
 
 function playerNext() {
-  currentPos = (currentPos + 1) % TRACKS.length;
+  if (orderPos < order.length - 1) { orderPos++; currentPos = order[orderPos]; }
+  else reshuffle();
   loadTrack(currentPos, true);
 }
 
+// Previous: restart the song if it's been playing a few seconds (or we're at the
+// start of the shuffle); otherwise step back to the song played before it.
 function playerPrev() {
-  currentPos = (currentPos - 1 + TRACKS.length) % TRACKS.length;
+  const loaded = !!audio.src && audio.src !== window.location.href;
+  if (loaded && (audio.currentTime > 3 || orderPos === 0)) { audio.currentTime = 0; return; }
+  if (orderPos > 0) orderPos--;
+  currentPos = order[orderPos];
   loadTrack(currentPos, !audio.paused);
 }
 
@@ -2142,7 +2178,7 @@ audio.addEventListener('ended', playerNext);
 
 // ─────────────────────────────────────────────────────────────
 // Song list: listen / watch icons
-// Listen icons come from TRACKS (matched by song title). To add a watch icon,
+// Listen icons come from TRACKS (matched by song title); playing one starts a shuffle through all TRACKS. To add a watch icon,
 // put the song's YouTube id in SONG_VIDEOS, keyed by lowercase song title.
 // ─────────────────────────────────────────────────────────────
 const SONG_VIDEOS = {
@@ -2170,15 +2206,6 @@ const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="12" height="12" fill="curren
 const ICON_VIDEO = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"/></svg>';
 const songAudioBtns = [];
 
-// Song-list-only audio: plays from the song list but is NOT in the player's TRACKS.
-// Keyed by lowercase song title.
-const SONG_ONLY_AUDIO = {
-  'beautiful boy': 'docs/audio/beautiful_boy.mp3',
-};
-const songOnlyAudio = new Audio();
-songOnlyAudio.preload = 'none';
-const songOnlyBtns = [];
-
 function songKey(str) { return str.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, ' ').trim(); }
 
 function trackIsLoaded(i) {
@@ -2194,25 +2221,6 @@ function updateSongChips() {
     b.el.setAttribute('aria-label', (on ? 'Pause ' : 'Listen to ') + b.label);
     b.el.title = on ? 'Pause' : 'Listen';
   });
-  songOnlyBtns.forEach(b => {
-    const on = songOnlyAudio.src.endsWith(b.src) && !songOnlyAudio.paused;
-    b.el.classList.toggle('active', on);
-    b.item.classList.toggle('is-playing', on);
-    b.el.innerHTML = on ? ICON_PAUSE : ICON_PLAY;
-    b.el.setAttribute('aria-label', (on ? 'Pause ' : 'Listen to ') + b.label);
-    b.el.title = on ? 'Pause' : 'Listen';
-  });
-}
-
-function playSongOnly(src) {
-  if (songOnlyAudio.src && songOnlyAudio.src.endsWith(src)) {
-    if (songOnlyAudio.paused) { audio.pause(); songOnlyAudio.play().catch(() => {}); }
-    else                      { songOnlyAudio.pause(); }
-    return;
-  }
-  audio.pause();
-  songOnlyAudio.src = src;
-  songOnlyAudio.play().catch(() => {});
 }
 
 function playSongAudio(i) {
@@ -2221,7 +2229,7 @@ function playSongAudio(i) {
     else              { audio.pause(); }
     return;
   }
-  currentPos = i;
+  startOrder(i); // this song first, then shuffle the rest
   loadTrack(i, true);
 }
 
@@ -2234,8 +2242,7 @@ function playSongAudio(i) {
     const key   = songKey(label);
     const ti    = TRACKS.findIndex(t => songKey(t.name) === key);
     const vid   = SONG_VIDEOS[key];
-    const soSrc = SONG_ONLY_AUDIO[key];
-    if (ti < 0 && !vid && !soSrc) return;
+    if (ti < 0 && !vid) return;
 
     const wrap = document.createElement('span');
     wrap.className = 'song-links';
@@ -2250,13 +2257,6 @@ function playSongAudio(i) {
       a.addEventListener('click', () => playSongAudio(ti));
       wrap.appendChild(a);
       songAudioBtns.push({ el: a, item, idx: ti, label });
-    } else if (soSrc) {
-      const a = document.createElement('button');
-      a.type = 'button';
-      a.className = 'song-link audio';
-      a.addEventListener('click', () => playSongOnly(soSrc));
-      wrap.appendChild(a);
-      songOnlyBtns.push({ el: a, item, src: soSrc, label });
     } else {
       wrap.appendChild(gap());
     }
@@ -2275,11 +2275,8 @@ function playSongAudio(i) {
     item.appendChild(wrap);
   });
   updateSongChips();
-  audio.addEventListener('play',  () => { songOnlyAudio.pause(); updateSongChips(); });
+  audio.addEventListener('play',  updateSongChips);
   audio.addEventListener('pause', updateSongChips);
-  songOnlyAudio.addEventListener('play',  updateSongChips);
-  songOnlyAudio.addEventListener('pause', updateSongChips);
-  songOnlyAudio.addEventListener('ended', updateSongChips);
 })();
 
 // ─────────────────────────────────────────────────────────────
