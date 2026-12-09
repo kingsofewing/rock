@@ -287,8 +287,8 @@ def write_ics_files(shows):
 # ─────────────────────────────────────────────────────────────
 # Promo images — copy each gig's promo graphic from its social-media
 # folder (docs/social media/YYYYMMDD Venue/) to a clean hosted path
-# (docs/shows/promos/YYYY-MM-DD.<ext>) so gig emails can embed it inline
-# at {SITE_URL}/docs/shows/promos/YYYY-MM-DD.<ext>. Promos are designed
+# (docs/shows/promos/YYYY-MM-DD-venue-name/YYYY-MM-DD.<ext>) so gig emails
+# can embed it inline at {SITE_URL}/docs/shows/promos/<that path>. Promos are designed
 # by hand and dropped in the gig folder; this just publishes them to a
 # tidy, space-free URL keyed by date.
 # ─────────────────────────────────────────────────────────────
@@ -310,8 +310,14 @@ def _find_promo(date_str):
     return None
 
 
+def promo_folder(s):
+    """docs/shows/promos/YYYY-MM-DD-venue-name/ (lowercase, no spaces)."""
+    v = s.get("venue_name", "").lower().replace("&", "and").replace("'", "")
+    return PROMO_DIR / (s["date"] + "-" + re.sub(r"[^a-z0-9]+", "-", v).strip("-"))
+
+
 def write_promo_files(shows):
-    """Publish each public gig's promo to docs/shows/promos/<date>.<ext>."""
+    """Publish each public gig's promo to docs/shows/promos/<date>-<venue>/<date>.<ext>."""
     PROMO_DIR.mkdir(exist_ok=True)
     count = 0
     for s in shows:
@@ -320,7 +326,9 @@ def write_promo_files(shows):
         src = _find_promo(s["date"])
         if not src:
             continue
-        dest = PROMO_DIR / (s["date"] + src.suffix.lower())
+        folder = promo_folder(s)
+        folder.mkdir(exist_ok=True)
+        dest = folder / (s["date"] + src.suffix.lower())
         dest.write_bytes(src.read_bytes())
         count += 1
     return count
