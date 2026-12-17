@@ -2520,7 +2520,10 @@ let currentVideoIndex = 0;
     if (pipVisible) return;
     pipVisible = true;
 
-    if (revealAncestor) revealAncestor.style.transform = 'none';
+    // If the visitor jumped past the media section (e.g. via the nav), its
+    // scroll-reveal never ran and it is still opacity 0, which would hide the
+    // floating player too. Reveal it now.
+    if (revealAncestor) { revealAncestor.classList.add('visible'); revealAncestor.style.transform = 'none'; }
     videoAnchor.style.minHeight = videoDisplay.offsetHeight + 'px';
     videoDisplay.dataset.origStyle = videoDisplay.getAttribute('style') || '';
     Object.assign(videoDisplay.style, {
