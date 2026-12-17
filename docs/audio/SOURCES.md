@@ -39,6 +39,19 @@ Trimmed edges get a short fade (0.3 s in / 2 s out) so cuts don't click.
 |---|---|---|---|
 | little_by_little.mp3 | 03 Little By Little.mp3 | Little by Little (Oasis) | none |
 
+## 2026-12-16 — Wilmette Theatre
+
+| File on site | Original export name | Shown in player as | Trim |
+|---|---|---|---|
+| all_these_things_that_ive_done.mp3 | 06 All These Things That I've Done.mp3 | All These Things That I've Done (The Killers) | none |
+| back_on_74.mp3 | 07 Back On 74.mp3 | Back On 74 (Jungle) | none |
+| she_bangs_the_drums.mp3 | 08 She Bangs The Drums.mp3 | She Bangs The Drums (The Stone Roses) | none |
+| let_me_roll_it.mp3 | 09 Let Me Roll It.mp3 | Let Me Roll It (Wings) | none |
+| dedicated_follower_of_fashion.mp3 | 22 Dedicated Follower Of Fashion.mp3 | Dedicated Follower of Fashion (The Kinks) | none |
+| crossroads.mp3 | 26 Crossroads.mp3 | Crossroads (Cream) | none |
+| come_together.mp3 | 29 Come Together.mp3 | Come Together (The Beatles) | none |
+| kings_of_ewing.mp3 | 30 Kings Of Ewing.mp3 | Kings of Ewing (Kings of Ewing original) | none |
+
 ## 2026-04-19 — Rehearsal
 
 | File on site | Original export name | Shown in player as | Trim |
