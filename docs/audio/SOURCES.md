@@ -48,7 +48,6 @@ Trimmed edges get a short fade (0.3 s in / 2 s out) so cuts don't click.
 | she_bangs_the_drums.mp3 | 08 She Bangs The Drums.mp3 | She Bangs The Drums (The Stone Roses) | none |
 | let_me_roll_it.mp3 | 09 Let Me Roll It.mp3 | Let Me Roll It (Wings) | none |
 | dedicated_follower_of_fashion.mp3 | 22 Dedicated Follower Of Fashion.mp3 | Dedicated Follower of Fashion (The Kinks) | none |
-| crossroads.mp3 | 26 Crossroads.mp3 | Crossroads (Cream) | none |
 | come_together.mp3 | 29 Come Together.mp3 | Come Together (The Beatles) | none |
 | kings_of_ewing.mp3 | 30 Kings Of Ewing.mp3 | Kings of Ewing (Kings of Ewing original) | none |
 
