@@ -34,12 +34,6 @@ Trimmed edges get a short fade (0.3 s in / 2 s out) so cuts don't click.
 | just_like_heaven.mp3 | 02 Just Like Heaven.mp3 | Just Like Heaven (The Cure) | end at 3:18 |
 | ohio.mp3 | 08 Ohio.mp3 | Ohio (CSNY) | start at 0:09 |
 
-## 2026-10-03 — Lincolnwood PTA
-
-| File on site | Original export name | Shown in player as | Trim |
-|---|---|---|---|
-| little_by_little.mp3 | 03 Little By Little.mp3 | Little by Little (Oasis) | none |
-
 ## 2026-12-16 — Wilmette Theatre
 
 | File on site | Original export name | Shown in player as | Trim |
@@ -51,6 +45,7 @@ Trimmed edges get a short fade (0.3 s in / 2 s out) so cuts don't click.
 | dedicated_follower_of_fashion.mp3 | 22 Dedicated Follower Of Fashion.mp3 | Dedicated Follower of Fashion (The Kinks) | none |
 | come_together.mp3 | 29 Come Together.mp3 | Come Together (The Beatles) | none |
 | kings_of_ewing.mp3 | 30 Kings Of Ewing.mp3 | Kings of Ewing (Kings of Ewing original) | none |
+| little_by_little.mp3 | 13 Little By Little.mp3 | Little by Little (Oasis) | none |
 
 ## 2026-04-19 — Rehearsal
 
