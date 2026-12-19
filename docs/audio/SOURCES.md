@@ -5,6 +5,7 @@ Every MP3 in this folder is a recording by Kings of Ewing: either a live show or
 shows each one as **Song (Artist)**, or **Song (Kings of Ewing original)** for our own songs (the `album` field, date and venue, is kept for the lock-screen album name only) from the `TRACKS` array in `index.html`.
 
 All files are re-encoded to 160 kbps MP3 (44.1 kHz) from the original 320 kbps exports.
+Exception: `beautiful_boy.flac` is lossless 24-bit/48 kHz FLAC, converted bit-for-bit from the Logic WAV bounce (no MP3 copy). Keep any FLAC under GitHub's 100 MB file limit.
 Trimmed edges get a short fade (0.3 s in / 2 s out) so cuts don't click.
 
 ## 2026-01-24 — Goat Village
@@ -61,4 +62,4 @@ Trimmed edges get a short fade (0.3 s in / 2 s out) so cuts don't click.
 
 | File on site | Original export name | Shown in player as | Trim |
 |---|---|---|---|
-| beautiful_boy.mp3 | (not recorded) | Beautiful Boy (Kings of Ewing original) | first 8.5 s removed, 0.3 s fade in |
+| beautiful_boy.flac | beautiful boy mix.wav (2026-11-29 Rehearsal, take 2, Logic mix from the 16-track basement recording) | Beautiful Boy (Kings of Ewing original) | none |
