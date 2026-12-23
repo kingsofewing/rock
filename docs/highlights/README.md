@@ -2,6 +2,8 @@
 
 Archive of the highlight reels (MP3 and movie files) sent to the mailing list.
 
+The two older reels (2024-04-26 Lincolnwood Spring Fling and 2026-01-24 Goat Village) were moved to OneDrive on 2026-12-23: `Kings of Ewing/From website repo/highlights/`.
+
 ## Layout
 
 One folder per send, named `YYYYMMDD Venue` (same style as `docs/social media/`):
