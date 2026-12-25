@@ -115,7 +115,7 @@
   /* ── Link grid ── */
   .link-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
     gap: 0.6rem;
   }
 
@@ -212,7 +212,7 @@
   footer a:hover { text-decoration: underline; }
 
   @media (max-width: 480px) {
-    .link-grid { grid-template-columns: 1fr; }
+    .link-grid { grid-template-columns: minmax(0, 1fr); }
     .hero { padding: 2.5rem 1.5rem 2rem; }
     header { padding: 1rem 1.25rem; }
   }
@@ -608,9 +608,9 @@
       <span class="link-icon">🎶</span>
       <div class="link-info">
         <span class="link-label">Beautiful Boy</span>
-        <a class="link-url" href="https://www.kingsofewing.com/docs/audio/beautiful_boy.mp3" target="_blank">…/beautiful_boy.mp3</a>
+        <a class="link-url" href="https://www.kingsofewing.com/docs/audio/beautiful_boy.flac" target="_blank">…/beautiful_boy.flac</a>
       </div>
-      <button class="copy-btn" onclick="copyLink(this, 'https://www.kingsofewing.com/docs/audio/beautiful_boy.mp3')">Copy</button>
+      <button class="copy-btn" onclick="copyLink(this, 'https://www.kingsofewing.com/docs/audio/beautiful_boy.flac')">Copy</button>
     </div>
     <div class="link-card">
       <span class="link-icon">🎶</span>
