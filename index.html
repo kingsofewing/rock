@@ -689,6 +689,7 @@ input[type="date"]::-webkit-inner-spin-button, input[type="date"]::-webkit-calen
 #player-progress-bar { height:100%; width:0%; background:var(--teal); border-radius:2px; pointer-events:none; }
 .player-transport { display:flex; align-items:center; justify-content:center; gap:1rem; margin-bottom:0.8rem; }
 .player-volume-row { display:flex; align-items:center; justify-content:center; gap:0.6rem; }
+.player-volume-row[hidden] { display:none; }
 .volume-icon { opacity:0.5; }
 #player-volume { width:90px; accent-color:var(--teal); cursor:pointer; }
 .songs-label a { color:inherit; text-decoration:none; }
@@ -837,7 +838,7 @@ input[type="date"]::-webkit-inner-spin-button, input[type="date"]::-webkit-calen
           <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><polygon points="5,3 19,12 5,21"/><rect x="18" y="3" width="3" height="18"/></svg>
         </button>
       </div>
-      <div class="player-volume-row">
+      <div class="player-volume-row" id="player-volume-row">
         <svg class="volume-icon" viewBox="0 0 24 24" width="14" height="14" fill="var(--cream)" aria-hidden="true"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
         <input type="range" id="player-volume" min="0" max="1" step="0.05" value="0.8" aria-label="Volume">
         <svg class="volume-icon" viewBox="0 0 24 24" width="14" height="14" fill="var(--cream)" aria-hidden="true"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
@@ -2179,10 +2180,12 @@ volumeEls.forEach(el => el.addEventListener('input', () => {
   volumeEls.forEach(other => { other.value = el.value; });
 }));
 // iPhone and iPad only allow the side buttons to set volume, so hide the
-// mini player's slider where the browser ignores it
+// both sliders where the browser ignores them
 const volumeProbe = new Audio();
 volumeProbe.volume = 0.5;
-document.getElementById('sticky-volume-row').hidden = volumeProbe.volume !== 0.5;
+['player-volume-row', 'sticky-volume-row'].forEach(id => {
+  document.getElementById(id).hidden = volumeProbe.volume !== 0.5;
+});
 
 // Keep play/pause icons in sync with actual playback state
 // (covers OS media keys, lock-screen controls, and any other source)
