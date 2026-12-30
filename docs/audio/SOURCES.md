@@ -17,7 +17,6 @@ Trimmed edges get a short fade (0.3 s in / 2 s out) so cuts don't click.
 | dont_let_me_down.mp3 | 01 Don't Let Me Down.mp3 | Don't Let Me Down (The Beatles) | none |
 | end_of_the_world.mp3 | 06 End Of The World.mp3 | End of the World (R.E.M.) | none |
 | whipping_post.mp3 | 16 Whipping Post.mp3 | Whipping Post (The Allman Brothers Band) | none |
-| starlight.mp3 | 14 Starlight.mp3 | Starlight (Muse) | none |
 | thats_what_i_love.mp3 | 10 That's What I Love.mp3 | That's What I Love (Leon Bridges) | none |
 | message_in_a_bottle.mp3 | 27 Message In A Bottle.mp3 | Message in a Bottle (The Police) | none |
 | the_seeker.mp3 | 17 The Seeker.mp3 | The Seeker (The Who) | none |
@@ -39,11 +38,12 @@ Trimmed edges get a short fade (0.3 s in / 2 s out) so cuts don't click.
 |---|---|---|---|
 | back_on_74.mp3 | 07 Back On 74.mp3 | Back On 74 (Jungle) | none |
 | she_bangs_the_drums.mp3 | 08 She Bangs The Drums.mp3 | She Bangs The Drums (The Stone Roses) | none |
-| let_me_roll_it.mp3 | 09 Let Me Roll It.mp3 | Let Me Roll It (Wings) | none |
 | dedicated_follower_of_fashion.mp3 | 22 Dedicated Follower Of Fashion.mp3 | Dedicated Follower of Fashion (The Kinks) | none |
 | come_together.mp3 | 29 Come Together.mp3 | Come Together (The Beatles) | none |
 | kings_of_ewing.mp3 | 30 Kings Of Ewing.mp3 | Kings of Ewing (Kings of Ewing original) | none |
 | little_by_little.mp3 | 13 Little By Little.mp3 | Little by Little (Oasis) | none |
+| starlight.mp3 | Starlight - 2026-12-16 Wilmette Mix 1.wav | Starlight (Muse) | 0:03 to 3:47 (0.05 s fade in) |
+| let_me_roll_it.mp3 | Let Me Roll It - 2026-12-16 Wilmette Mix 1.wav | Let Me Roll It (Wings) | 0:03 to 4:48 (0.05 s fade in) |
 
 ## 2026-04-19 — Rehearsal
 
@@ -51,7 +51,7 @@ Trimmed edges get a short fade (0.3 s in / 2 s out) so cuts don't click.
 |---|---|---|---|
 | laid.mp3 | (not recorded) | Laid (James) | (not recorded) |
 
-## Master mixes (recording date not noted)
+## 2026-12-12 — Rehearsal (master mixes)
 
 | File on site | Original export name | Shown in player as | Trim |
 |---|---|---|---|
