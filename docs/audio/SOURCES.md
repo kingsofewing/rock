@@ -4,7 +4,7 @@ Every MP3 in this folder is a recording by Kings of Ewing: either a live show or
 `lowercase_with_underscores.mp3` so the website player can reference them; the player
 shows each one as **Song (Artist)**, or **Song (Kings of Ewing original)** for our own songs (the `album` field, date and venue, is kept for the lock-screen album name only) from the `TRACKS` array in `index.html`.
 
-All files are re-encoded to 160 kbps MP3 (44.1 kHz) from the original 320 kbps exports.
+All files are encoded to 160 kbps MP3 (44.1 kHz) from the original 320 kbps exports or WAV masters.
 Exception: `beautiful_boy.flac` is lossless 24-bit/48 kHz FLAC, converted bit-for-bit from the Logic WAV bounce (no MP3 copy). Keep any FLAC under GitHub's 100 MB file limit.
 Trimmed edges get a short fade (0.3 s in / 2 s out) so cuts don't click.
 
@@ -20,7 +20,6 @@ Trimmed edges get a short fade (0.3 s in / 2 s out) so cuts don't click.
 | starlight.mp3 | 14 Starlight.mp3 | Starlight (Muse) | none |
 | thats_what_i_love.mp3 | 10 That's What I Love.mp3 | That's What I Love (Leon Bridges) | none |
 | message_in_a_bottle.mp3 | 27 Message In A Bottle.mp3 | Message in a Bottle (The Police) | none |
-| smooth_operator.mp3 | 12 Smooth Operator.mp3 | Smooth Operator (Sade) | none |
 | the_seeker.mp3 | 17 The Seeker.mp3 | The Seeker (The Who) | none |
 | pink_pony_club.mp3 | 19 Pink Pony Club.mp3 | Pink Pony Club (Chappell Roan) | none |
 
@@ -38,7 +37,6 @@ Trimmed edges get a short fade (0.3 s in / 2 s out) so cuts don't click.
 
 | File on site | Original export name | Shown in player as | Trim |
 |---|---|---|---|
-| all_these_things_that_ive_done.mp3 | 06 All These Things That I've Done.mp3 | All These Things That I've Done (The Killers) | none |
 | back_on_74.mp3 | 07 Back On 74.mp3 | Back On 74 (Jungle) | none |
 | she_bangs_the_drums.mp3 | 08 She Bangs The Drums.mp3 | She Bangs The Drums (The Stone Roses) | none |
 | let_me_roll_it.mp3 | 09 Let Me Roll It.mp3 | Let Me Roll It (Wings) | none |
@@ -52,6 +50,13 @@ Trimmed edges get a short fade (0.3 s in / 2 s out) so cuts don't click.
 | File on site | Original export name | Shown in player as | Trim |
 |---|---|---|---|
 | laid.mp3 | (not recorded) | Laid (James) | (not recorded) |
+
+## Master mixes (recording date not noted)
+
+| File on site | Original export name | Shown in player as | Trim |
+|---|---|---|---|
+| all_these_things_that_ive_done.mp3 | All These Things - Master 3.wav | All These Things That I've Done (The Killers) | start at 0:15 |
+| smooth_operator.mp3 | Smooth Operator - Master 2.wav | Smooth Operator (Sade) | start at 0:10, end 3 s before the end of the file (0.05 s fade in) |
 
 ## Originals
 
