@@ -2049,9 +2049,13 @@ const TRACKS = [
   { src: 'docs/audio/beautiful_boy.flac', name: 'Beautiful Boy', artist: 'Kings of Ewing', album: '2026-11-29 Rehearsal' },
 ];
 
-// Shuffle: every track plays once per pass in random order, then the deck is
-// reshuffled (never repeating the track that just finished). `currentPos` is
-// the TRACKS index now loaded; `order`/`orderPos` are the shuffled play order.
+// Play order: the track playing now, then the OPENERS in this order, then
+// everything else shuffled. Every track plays once per pass, then the whole deck
+// is reshuffled (never repeating the track that just finished). `currentPos` is
+// the TRACKS index now loaded; `order`/`orderPos` are the play order.
+const OPENERS = ["All These Things That I've Done", 'Smooth Operator', 'Beautiful Boy']
+  .map(name => TRACKS.findIndex(t => t.name === name))
+  .filter(i => i !== -1);
 let order = [];
 let orderPos = 0;
 let currentPos = 0;
@@ -2064,10 +2068,11 @@ function shuffleIndices(list) {
   }
   return a;
 }
-// Start a fresh pass with `first` playing now and everything else shuffled after it
+// Start a fresh pass with `first` playing now, then the openers, then the rest shuffled
 function startOrder(first) {
-  const rest = shuffleIndices(TRACKS.map((_, i) => i).filter(i => i !== first));
-  order = [first, ...rest];
+  const openers = OPENERS.filter(i => i !== first);
+  const rest = shuffleIndices(TRACKS.map((_, i) => i).filter(i => i !== first && !openers.includes(i)));
+  order = [first, ...openers, ...rest];
   orderPos = 0;
   currentPos = first;
 }
@@ -2078,7 +2083,7 @@ function reshuffle() {
   orderPos = 0;
   currentPos = o[0];
 }
-startOrder(Math.floor(Math.random() * TRACKS.length)); // random starting track each visit
+startOrder(OPENERS[0]); // every visit opens on the first opener
 
 function currentTrackIndex() { return currentPos; }
 
@@ -2152,7 +2157,7 @@ function playerNext() {
 }
 
 // Previous: restart the song if it's been playing a few seconds (or we're at the
-// start of the shuffle); otherwise step back to the song played before it.
+// start of the play order); otherwise step back to the song played before it.
 function playerPrev() {
   const loaded = !!audio.src && audio.src !== window.location.href;
   if (loaded && (audio.currentTime > 3 || orderPos === 0)) { audio.currentTime = 0; return; }
@@ -2311,8 +2316,8 @@ const VIDEOS = [
 
 // ─────────────────────────────────────────────────────────────
 // Song list: listen / watch icons
-// Listen icons come from TRACKS (matched by song title); playing one starts a
-// shuffle through all TRACKS. Watch icons come from VIDEOS: a
+// Listen icons come from TRACKS (matched by song title); playing one plays that
+// song, then the openers, then a shuffle of the rest. Watch icons come from VIDEOS: a
 // video titled "Song (Venue)" puts a watch icon on that song. To add one, just
 // add it to VIDEOS (above).
 // ─────────────────────────────────────────────────────────────
@@ -2350,7 +2355,7 @@ function playSongAudio(i) {
     else              { audio.pause(); }
     return;
   }
-  startOrder(i); // this song first, then shuffle the rest
+  startOrder(i); // this song first, then the openers, then shuffle
   loadTrack(i, true);
 }
 
